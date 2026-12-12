@@ -1,10 +1,11 @@
 # Shadowrocket 分流规则
 
-共 25 个规则集，按现有策略组命名。使用前请确认配置中已有对应的代理分组。GitHub 使用 PROXY。
+共 25 个上游规则集和 1 个自定义直连规则集，按现有策略组命名。使用前请确认配置中已有对应的代理分组。GitHub 使用 PROXY。
 
 将以下内容放在现有配置的 `[Rule]` 开头，替换相应的上游规则集引用。保留原配置中的其他规则和兜底策略。
 
 ```ini
+RULE-SET,https://raw.githubusercontent.com/kizen88/Shadowrocket-Rules/main/custom/kk.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/kizen88/Shadowrocket-Rules/main/rules/ai.list,AI
 RULE-SET,https://raw.githubusercontent.com/kizen88/Shadowrocket-Rules/main/rules/youtube.list,YouTube
 RULE-SET,https://raw.githubusercontent.com/kizen88/Shadowrocket-Rules/main/rules/Netflix.list,Netflix
@@ -33,6 +34,8 @@ RULE-SET,https://raw.githubusercontent.com/kizen88/Shadowrocket-Rules/main/rules
 ```
 
 ## 自定义规则
+
+[kk.list](custom/kk.list) 中的域名优先直连。编辑 [AI.list](custom/AI.list) 可以补充 Meta Muse 等 AI 域名，运行同步后会合并进 [ai.list](rules/ai.list)。Meta 登录与账号中心也可能供其他 Meta 服务使用。
 
 在 custom 目录中添加规则，每行一条，例如 `DOMAIN-SUFFIX,example.com`。在对应文件已有实际规则后，把下面相应的引用放在其他规则集之前。
 

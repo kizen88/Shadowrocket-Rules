@@ -34,9 +34,22 @@ def download(name):
     return name, data
 
 
+def merge_ai(upstream):
+    extras = (ROOT / "custom" / "AI.list").read_text(encoding="utf-8")
+    lines = upstream.decode("utf-8-sig").splitlines()
+    seen = {line.strip().lower() for line in lines}
+    for line in extras.splitlines():
+        rule = line.strip()
+        if rule and not rule.startswith("#") and rule.lower() not in seen:
+            lines.append(rule)
+            seen.add(rule.lower())
+    return ("\n".join(lines) + "\n").encode("utf-8")
+
+
 if __name__ == "__main__":
     with ThreadPoolExecutor(max_workers=5) as pool:
         lists = dict(pool.map(download, SOURCES))
+    lists["ai"] = merge_ai(lists["ai"])
     (ROOT / "rules").mkdir(exist_ok=True)
     for name, data in lists.items():
         (ROOT / "rules" / f"{name}.list").write_bytes(data)

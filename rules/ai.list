@@ -72,3 +72,10 @@ DOMAIN-SUFFIX,openrouter.ai
 DOMAIN-SUFFIX,perplexity.ai
 DOMAIN-SUFFIX,pplx.ai
 DOMAIN,pplx-res.cloudinary.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,auth.meta.com
+DOMAIN,accountscenter.meta.com
+DOMAIN,imagine.meta.com
+DOMAIN,d2wd4rtwmj1kpu.cloudfront.net
