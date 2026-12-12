@@ -34,8 +34,12 @@ def download(name):
     return name, data
 
 
-def merge_ai(upstream):
-    extras = (ROOT / "custom" / "AI.list").read_text(encoding="utf-8")
+def merge_rules(name, upstream):
+    filename = "AI" if name == "ai" else name
+    path = ROOT / "custom" / f"{filename}.list"
+    if not path.exists():
+        return upstream
+    extras = path.read_text(encoding="utf-8")
     lines = upstream.decode("utf-8-sig").splitlines()
     seen = {line.strip().lower() for line in lines}
     for line in extras.splitlines():
@@ -49,8 +53,7 @@ def merge_ai(upstream):
 if __name__ == "__main__":
     with ThreadPoolExecutor(max_workers=5) as pool:
         lists = dict(pool.map(download, SOURCES))
-    lists["ai"] = merge_ai(lists["ai"])
     (ROOT / "rules").mkdir(exist_ok=True)
     for name, data in lists.items():
-        (ROOT / "rules" / f"{name}.list").write_bytes(data)
+        (ROOT / "rules" / f"{name}.list").write_bytes(merge_rules(name, data))
     print(f"Updated {len(lists)} lists")
