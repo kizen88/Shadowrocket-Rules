@@ -1,0 +1,5 @@
+# Generated from rules/DouBan.list by scripts/clash.py
+payload:
+  - "DOMAIN-SUFFIX,douban.com"
+  - "DOMAIN-SUFFIX,douban.fm"
+  - "DOMAIN-SUFFIX,doubanio.com"

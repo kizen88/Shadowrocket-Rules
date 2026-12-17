@@ -1,0 +1,18 @@
+# Generated from custom/Social.list by scripts/clash.py
+payload:
+  - "DOMAIN-SUFFIX,v2ex.com"
+  - "DOMAIN-SUFFIX,line.naver.jp"
+  - "DOMAIN-SUFFIX,line.me"
+  - "DOMAIN-SUFFIX,line-apps.com"
+  - "DOMAIN-SUFFIX,line-cdn.net"
+  - "DOMAIN-SUFFIX,line-scdn.net"
+  - "DOMAIN-SUFFIX,clubhouseapi.com"
+  - "DOMAIN-SUFFIX,clubhouse.pubnub.com"
+  - "DOMAIN-SUFFIX,joinclubhouse.com"
+  - "DOMAIN-SUFFIX,ap3.agora.io"
+  - "DOMAIN-SUFFIX,snapchat.com"
+  - "DOMAIN-SUFFIX,tumblr.com"
+  - "DOMAIN-SUFFIX,tapbots.com"
+  - "DOMAIN-SUFFIX,linkedin.com"
+  - "DOMAIN-SUFFIX,licdn.com"
+  - "DOMAIN-SUFFIX,zoom.us"

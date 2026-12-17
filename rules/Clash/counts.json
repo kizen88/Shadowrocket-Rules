@@ -1,0 +1,153 @@
+{
+  "Amazon": {
+    "rules": 202,
+    "skipped": {
+      "URL-REGEX": 1,
+      "USER-AGENT": 2
+    }
+  },
+  "Apple": {
+    "rules": 1858,
+    "skipped": {
+      "USER-AGENT": 23
+    }
+  },
+  "Baidu": {
+    "rules": 251,
+    "skipped": {}
+  },
+  "BiliBili": {
+    "rules": 123,
+    "skipped": {
+      "USER-AGENT": 4
+    }
+  },
+  "Developer": {
+    "rules": 19,
+    "skipped": {}
+  },
+  "Disney": {
+    "rules": 172,
+    "skipped": {
+      "USER-AGENT": 1
+    }
+  },
+  "DouBan": {
+    "rules": 3,
+    "skipped": {}
+  },
+  "DouYin": {
+    "rules": 13,
+    "skipped": {}
+  },
+  "Facebook": {
+    "rules": 571,
+    "skipped": {}
+  },
+  "GitHub": {
+    "rules": 31,
+    "skipped": {}
+  },
+  "Google": {
+    "rules": 699,
+    "skipped": {
+      "USER-AGENT": 3
+    }
+  },
+  "Media": {
+    "rules": 20,
+    "skipped": {}
+  },
+  "Microsoft": {
+    "rules": 668,
+    "skipped": {
+      "USER-AGENT": 3
+    }
+  },
+  "NetEaseMusic": {
+    "rules": 28,
+    "skipped": {
+      "USER-AGENT": 2
+    }
+  },
+  "Netflix": {
+    "rules": 1156,
+    "skipped": {
+      "USER-AGENT": 1
+    }
+  },
+  "Network": {
+    "rules": 14,
+    "skipped": {}
+  },
+  "PayPal": {
+    "rules": 247,
+    "skipped": {
+      "USER-AGENT": 1
+    }
+  },
+  "Proxy": {
+    "rules": 53,
+    "skipped": {}
+  },
+  "Sina": {
+    "rules": 108,
+    "skipped": {}
+  },
+  "Social": {
+    "rules": 16,
+    "skipped": {}
+  },
+  "Spotify": {
+    "rules": 29,
+    "skipped": {
+      "USER-AGENT": 1
+    }
+  },
+  "Telegram": {
+    "rules": 40,
+    "skipped": {}
+  },
+  "TikTok": {
+    "rules": 31,
+    "skipped": {
+      "USER-AGENT": 1
+    }
+  },
+  "Twitter": {
+    "rules": 33,
+    "skipped": {}
+  },
+  "WeChat": {
+    "rules": 41,
+    "skipped": {
+      "USER-AGENT": 2
+    }
+  },
+  "XiaoHongShu": {
+    "rules": 4,
+    "skipped": {}
+  },
+  "Zhihu": {
+    "rules": 7,
+    "skipped": {}
+  },
+  "ai": {
+    "rules": 81,
+    "skipped": {}
+  },
+  "game": {
+    "rules": 925,
+    "skipped": {}
+  },
+  "kk": {
+    "rules": 351,
+    "skipped": {}
+  },
+  "youtube": {
+    "rules": 183,
+    "skipped": {
+      "USER-AGENT": 7
+    }
+  }
+}

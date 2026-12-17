@@ -57,3 +57,7 @@ if __name__ == "__main__":
     for name, data in lists.items():
         (ROOT / "rules" / f"{name}.list").write_bytes(merge_rules(name, data))
     print(f"Updated {len(lists)} lists")
+
+    # Keep the existing Shadowrocket download and manual overrides authoritative.
+    from clash import build
+    build(SOURCES)

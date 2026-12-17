@@ -1,0 +1,6 @@
+# Generated from rules/XiaoHongShu.list by scripts/clash.py
+payload:
+  - "DOMAIN-SUFFIX,fengkongcloud.com"
+  - "DOMAIN-SUFFIX,xhscdn.com"
+  - "DOMAIN-SUFFIX,xhscdn.net"
+  - "DOMAIN-SUFFIX,xiaohongshu.com"
