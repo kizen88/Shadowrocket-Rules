@@ -101,3 +101,13 @@ DOMAIN-SUFFIX,stun2.l.google.com
 DOMAIN-SUFFIX,stun3.l.google.com
 DOMAIN-SUFFIX,stun4.l.google.com
 DOMAIN-SUFFIX,stun.cloudflare.com
+# BEGIN Shadowrocket-only AI
+DOMAIN,www.meta.com
+DOMAIN,www.facebook.com
+DOMAIN,m.facebook.com
+DOMAIN,graph.facebook.com
+DOMAIN,connect.facebook.net
+DOMAIN,www.instagram.com
+DOMAIN,i.instagram.com
+DOMAIN,static.xx.fbcdn.net
+# END Shadowrocket-only AI

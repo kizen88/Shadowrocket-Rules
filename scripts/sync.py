@@ -47,6 +47,20 @@ def merge_rules(name, upstream):
         if rule and not rule.startswith("#") and rule.lower() not in seen:
             lines.append(rule)
             seen.add(rule.lower())
+    if name == "ai":
+        phone = ROOT / "custom" / "AI-Shadowrocket.list"
+        if phone.exists():
+            additions = []
+            for raw in phone.read_text(encoding="utf-8").splitlines():
+                rule = raw.strip()
+                if not rule or rule.startswith("#") or rule.lower() in seen:
+                    continue
+                if not rule.startswith("DOMAIN,") or rule.count(",") != 1 or "*" in rule:
+                    raise ValueError("Expected an exact domain in AI-Shadowrocket.list")
+                additions.append(rule)
+                seen.add(rule.lower())
+            if additions:
+                lines.extend(["# BEGIN Shadowrocket-only AI", *additions, "# END Shadowrocket-only AI"])
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 

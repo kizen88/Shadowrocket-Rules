@@ -26,6 +26,18 @@ USER-AGENT,Test*,WeChat""", "WeChat")
                                  "IP-CIDR6,2001:db8::/48,no-resolve"])
         self.assertEqual(skip, {"USER-AGENT": 1, "URL-REGEX": 1})
 
+    def test_muse_login_is_phone_only(self):
+        original = b"DOMAIN,example.org\n"
+        merged = merge_rules("ai", original)
+        self.assertEqual(merge_rules("ai", merged), merged)
+        self.assertIn(b"DOMAIN,graph.facebook.com\n", merged)
+        self.assertNotIn(b"DOMAIN-SUFFIX,facebook.com\n", merged)
+        desktop, _ = convert(merged.decode(), "ai")
+        self.assertIn("DOMAIN-SUFFIX,muse.ai", desktop)
+        self.assertNotIn("DOMAIN,graph.facebook.com", desktop)
+        with self.assertRaises(ValueError):
+            convert("DOMAIN,example.org\n# BEGIN Shadowrocket-only AI", "ai")
+
     def test_invalid_input(self):
         for value in ["# empty", "<html>", "DOMAIN,*", "IP-CIDR,invalid",
                       "HOST,example.org,DIRECT", "MATCH,DIRECT", "USER-AGENT,app"]:

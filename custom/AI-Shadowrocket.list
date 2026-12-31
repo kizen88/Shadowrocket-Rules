@@ -1,0 +1,9 @@
+# Muse sign-in and account pages. Exact hosts only, no site-wide suffixes.
+DOMAIN,www.meta.com
+DOMAIN,www.facebook.com
+DOMAIN,m.facebook.com
+DOMAIN,graph.facebook.com
+DOMAIN,connect.facebook.net
+DOMAIN,www.instagram.com
+DOMAIN,i.instagram.com
+DOMAIN,static.xx.fbcdn.net

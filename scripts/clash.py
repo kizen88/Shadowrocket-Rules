@@ -16,8 +16,14 @@ ALIASES["IP6-CIDR"] = "IP-CIDR6"
 
 def convert(text, name):
     payload, skipped = [], Counter()
+    phone_only = False
     for number, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
+        if name == "ai" and line in ("# BEGIN Shadowrocket-only AI", "# END Shadowrocket-only AI"):
+            phone_only = line.startswith("# BEGIN")
+            continue
+        if phone_only:
+            continue
         if not line or line.startswith(("#", ";", "//")):
             continue
         kind, *args = (part.strip() for part in line.split(","))
@@ -42,6 +48,8 @@ def convert(text, name):
         elif not re.fullmatch(r"[\w.*?\-]+", value) or value in ("*", ".", "+"):
             raise ValueError(error)
         payload.append(",".join([kind, value] + options))
+    if phone_only:
+        raise ValueError("Unclosed Shadowrocket-only AI block")
     if not payload:
         raise ValueError(f"{name}.list has no usable entries")
     return payload, skipped
